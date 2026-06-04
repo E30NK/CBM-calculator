@@ -1,85 +1,182 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>محاسبه حجم CBM</title>
-    <link rel="stylesheet" href="style.css" />
+    <title>محاسبه‌گر کرایه کالا</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
-    <div class="container">
-      <!-- کارت حجم -->
-      <div class="card" id="volume-card">
-        <h2 class="card-title">محاسبه کرایه کالا (حجمی)</h2>
-        <div class="mode-buttons">
-          <button id="volume-mode" class="mode-btn active">حجمی</button>
-          <button
-            id="to-weight"
-            class="mode-btn"
-            onclick="window.location.href='weight.html'"
-          >
-            وزنی
-          </button>
-        </div>
+    <div class="app">
+      <header class="app-header">
+        <div class="app-header__badge">CBM Calculator</div>
+        <h1 class="app-header__title">محاسبه‌گر کرایه کالا</h1>
+        <p class="app-header__subtitle">حجم و وزن — در یک صفحه</p>
+      </header>
 
-        <div class="container-info">
-          <p>کانتینر 40 فوت (67.5 CBM)</p>
+      <!-- بخش حجم — بالا -->
+      <section class="calc-section calc-section--volume" id="volume-section">
+        <div class="calc-section__head">
+          <span class="calc-section__icon" aria-hidden="true">📦</span>
+          <div>
+            <h2 class="calc-section__title">محاسبه کرایه حجمی</h2>
+            <p class="calc-section__desc">کانتینر ۴۰ فوت — ۶۷.۵ CBM</p>
+          </div>
         </div>
 
         <div class="input-row">
           <div class="input-group">
-            <label for="quantity">تعداد کل فاکتور شما</label>
-            <input type="text" id="quantity" value="1" />
+            <label for="quantity">تعداد کل فاکتور</label>
+            <input type="text" id="quantity" value="1" inputmode="numeric" />
           </div>
-
           <div class="input-group">
-            <label for="shipping-cost">کرایه هر CBM (تومان)</label>
-            <input type="text" id="shipping-cost" />
+            <label for="volume-shipping-cost">کرایه هر CBM (تومان)</label>
+            <input type="text" id="volume-shipping-cost" inputmode="numeric" />
           </div>
         </div>
 
-        <hr class="divider" />
-        <p class="dimension-label">فیلدهای زیر برای ابعاد یک کارتن هستند</p>
+        <p class="field-hint">ابعاد یک کارتن (سانتی‌متر)</p>
 
-        <div class="input-row">
+        <div class="input-row input-row--triple">
           <div class="input-group">
             <label for="length">طول</label>
-            <input type="number" id="length" placeholder="سانتی‌متر" />
+            <input type="number" id="length" placeholder="cm" />
           </div>
           <div class="input-group">
             <label for="width">عرض</label>
-            <input type="number" id="width" placeholder="سانتی‌متر" />
+            <input type="number" id="width" placeholder="cm" />
           </div>
           <div class="input-group">
             <label for="height">ارتفاع</label>
-            <input type="number" id="height" placeholder="سانتی‌متر" />
+            <input type="number" id="height" placeholder="cm" />
           </div>
         </div>
 
         <div class="button-row">
-          <button id="calc-btn">محاسبه</button>
-          <button id="clear-btn">پاک کردن</button>
+          <button type="button" id="calc-btn" class="btn btn--primary">
+            محاسبه حجم
+          </button>
+          <button type="button" id="clear-btn" class="btn btn--danger">
+            پاک کردن
+          </button>
         </div>
 
-        <button
-          id="to-container-price"
-          onclick="window.location.href='container-price.html'"
-        >
-          محاسبه کرایه کالا بر اساس قیمت کانتینر
-        </button>
+        <div class="results">
+          <div class="result-item" id="result">حجم کل کالا: —</div>
+          <div class="result-item" id="container-result">
+            تعداد واحد در کانتینر: —
+          </div>
+          <div class="result-item result-item--highlight" id="price-result">
+            کرایه کل: —
+          </div>
+        </div>
 
-        <div class="result" id="result">حجم:</div>
-        <div class="result" id="container-result">تعداد واحد در کانتینر:</div>
-        <div class="result" id="price-result">کل کرایه:</div>
-        <h4 class="designer-inf">طراحی و توسعه توسط: E30NK</h4>
+        <div class="sub-block">
+          <h3 class="sub-block__title">کرایه بر اساس قیمت کانتینر</h3>
+          <div class="input-group">
+            <label for="container-price">قیمت روز یک کانتینر (تومان)</label>
+            <input
+              type="text"
+              id="container-price"
+              inputmode="numeric"
+              placeholder="مثلاً ۱۵۰,۰۰۰,۰۰۰"
+            />
+          </div>
+          <div class="button-row">
+            <button
+              type="button"
+              id="calc-container-price"
+              class="btn btn--primary"
+            >
+              محاسبه قیمت واحد
+            </button>
+            <button
+              type="button"
+              id="clear-container-price"
+              class="btn btn--danger"
+            >
+              پاک کردن
+            </button>
+          </div>
+          <div class="results results--compact">
+            <div class="result-item" id="units-per-container">
+              تعداد واحد در کانتینر: —
+            </div>
+            <div class="result-item result-item--highlight" id="price-per-unit">
+              قیمت هر واحد: —
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider" aria-hidden="true">
+        <span>یا</span>
       </div>
+
+      <!-- بخش وزن — پایین -->
+      <section class="calc-section calc-section--weight" id="weight-section">
+        <div class="calc-section__head">
+          <span class="calc-section__icon" aria-hidden="true">⚖️</span>
+          <div>
+            <h2 class="calc-section__title">محاسبه کرایه وزنی</h2>
+            <p class="calc-section__desc">بر اساس وزن هر واحد و تعداد</p>
+          </div>
+        </div>
+
+        <div class="input-row">
+          <div class="input-group">
+            <label for="weight">وزن یک واحد (کیلوگرم)</label>
+            <input
+              type="text"
+              id="weight"
+              inputmode="decimal"
+              placeholder="مثلاً ۲.۵"
+            />
+          </div>
+          <div class="input-group">
+            <label for="weight-quantity">تعداد کالا</label>
+            <input
+              type="text"
+              id="weight-quantity"
+              value="1"
+              inputmode="numeric"
+            />
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="weight-shipping-cost">کرایه هر کیلو (تومان)</label>
+          <input type="text" id="weight-shipping-cost" inputmode="numeric" />
+        </div>
+
+        <div class="button-row">
+          <button type="button" id="weight-calc-btn" class="btn btn--primary">
+            محاسبه وزن
+          </button>
+          <button type="button" id="clear-weight-btn" class="btn btn--danger">
+            پاک کردن
+          </button>
+        </div>
+
+        <div class="results">
+          <div class="result-item" id="weight-result">وزن کل: —</div>
+          <div class="result-item result-item--highlight" id="shipping-result">
+            کرایه کل: —
+          </div>
+        </div>
+      </section>
+
+      <footer class="app-footer">
+        <p>طراحی و توسعه توسط E30NK</p>
+      </footer>
     </div>
 
-    <script src="script.js"></script>
-    <script src="weight.js"></script>
+    <script src="assets/js/script.js"></script>
+    <script src="assets/js/weight.js"></script>
+    <script src="assets/js/container-price.js"></script>
   </body>
 </html>

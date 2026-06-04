@@ -1,11 +1,13 @@
-// اطمینان از اینکه کد بعد از بارگذاری کامل المان‌های HTML اجرا می‌شود
 document.addEventListener("DOMContentLoaded", () => {
   const calcBtn = document.getElementById("calc-btn");
   const clearBtn = document.getElementById("clear-btn");
   const resultDiv = document.getElementById("result");
   const containerResultDiv = document.getElementById("container-result");
   const priceResultDiv = document.getElementById("price-result");
-  const shippingCost = document.getElementById("shipping-cost");
+  const shippingCost = document.getElementById("volume-shipping-cost");
+
+  if (!calcBtn) return;
+
   const inputs = {
     length: document.getElementById("length"),
     width: document.getElementById("width"),
@@ -13,10 +15,8 @@ document.addEventListener("DOMContentLoaded", () => {
     quantity: document.getElementById("quantity"),
   };
 
-  // Container volume in CBM
   const containerVolume = 67.5;
 
-  // Load saved data if it exists
   if (localStorage.getItem("length")) {
     inputs.length.value = localStorage.getItem("length");
     inputs.width.value = localStorage.getItem("width");
@@ -25,24 +25,17 @@ document.addEventListener("DOMContentLoaded", () => {
     shippingCost.value = localStorage.getItem("shippingCost") || "";
   }
 
-  // Function to format numbers with thousand separators
   function formatNumber(input) {
-    // Remove all non-digit characters
     let value = input.value.replace(/\D/g, "");
-
-    // Add thousand separators
     value = value.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-
-    // Update the input value
     input.value = value;
   }
 
-  // Add input event listeners for number formatting
-  inputs.quantity.addEventListener("input", function (e) {
+  inputs.quantity.addEventListener("input", function () {
     formatNumber(this);
   });
 
-  shippingCost.addEventListener("input", function (e) {
+  shippingCost.addEventListener("input", function () {
     formatNumber(this);
   });
 
@@ -59,31 +52,29 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    // Store dimensions in localStorage
     localStorage.setItem("length", values.length);
     localStorage.setItem("width", values.width);
     localStorage.setItem("height", values.height);
     localStorage.setItem("quantity", inputs.quantity.value);
     localStorage.setItem("shippingCost", shippingCost.value);
 
-    // Calculate total volume
     const cbm =
       ((values.length * values.width * values.height) / 1000000) *
       values.quantity;
     resultDiv.innerText = `حجم کل کالا: ${cbm.toFixed(2)} متر مکعب`;
 
-    // Calculate how many units can fit in a container
     const unitVolume = (values.length * values.width * values.height) / 1000000;
     const unitsPerContainer = Math.floor(containerVolume / unitVolume);
     containerResultDiv.innerText = `تعداد واحد در کانتینر: ${unitsPerContainer} واحد`;
 
-    // Calculate total price if shipping cost is entered
     if (shippingCost.value) {
       const price = parseFloat(shippingCost.value.replace(/,/g, "")) * cbm;
-      priceResultDiv.innerText = `کرایه کل کالا: ${price.toLocaleString()} تومان`;
+      priceResultDiv.innerText = `کرایه کل: ${price.toLocaleString()} تومان`;
     } else {
-      priceResultDiv.innerText = "کرایه کل کالا:";
+      priceResultDiv.innerText = "کرایه کل: —";
     }
+
+    document.dispatchEvent(new CustomEvent("volumeCalculated"));
   });
 
   clearBtn.addEventListener("click", () => {
@@ -91,11 +82,10 @@ document.addEventListener("DOMContentLoaded", () => {
       input.value = input.id === "quantity" ? "1" : "";
     });
     shippingCost.value = "";
-    resultDiv.innerText = "حجم:";
-    containerResultDiv.innerText = "تعداد واحد در کانتینر:";
-    priceResultDiv.innerText = "قیمت کل:";
+    resultDiv.innerText = "حجم کل کالا: —";
+    containerResultDiv.innerText = "تعداد واحد در کانتینر: —";
+    priceResultDiv.innerText = "کرایه کل: —";
 
-    // Clear localStorage when clear button is clicked
     localStorage.removeItem("length");
     localStorage.removeItem("width");
     localStorage.removeItem("height");

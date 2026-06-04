@@ -1,0 +1,369 @@
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("../fonts/Vazirmatn-Medium.ttf");
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Vazirmatn", sans-serif;
+  background: linear-gradient(145deg, #0f172a 0%, #1e3a5f 45%, #0f766e 100%);
+  min-height: 100vh;
+  direction: rtl;
+  padding: 24px 16px 40px;
+  color: #1e293b;
+}
+
+.app {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* Header */
+.app-header {
+  text-align: center;
+  margin-bottom: 28px;
+  color: #f8fafc;
+}
+
+.app-header__badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 4px 14px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.app-header__title {
+  font-size: clamp(1.35rem, 4vw, 1.75rem);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.app-header__subtitle {
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+
+/* Sections */
+.calc-section {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 24px 22px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  scroll-margin-top: 20px;
+}
+
+.calc-section--volume {
+  border-top: 4px solid #0284c7;
+}
+
+.calc-section--weight {
+  border-top: 4px solid #059669;
+}
+
+.calc-section__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.calc-section__icon {
+  font-size: 1.8rem;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  flex-shrink: 0;
+}
+
+.calc-section--volume .calc-section__icon {
+  background: #e0f2fe;
+}
+
+.calc-section--weight .calc-section__icon {
+  background: #d1fae5;
+}
+
+.calc-section__title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 2px;
+}
+
+.calc-section__desc {
+  font-size: 0.82rem;
+  color: #64748b;
+}
+
+.section-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 20px 0;
+  position: relative;
+}
+
+.section-divider::before,
+.section-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.section-divider span {
+  padding: 0 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+  background: transparent;
+}
+
+/* Form */
+.field-hint {
+  font-size: 0.82rem;
+  color: #64748b;
+  text-align: center;
+  margin: 4px 0 14px;
+  padding: 8px 12px;
+  background: #f8fafc;
+  border-radius: 8px;
+  border: 1px dashed #e2e8f0;
+}
+
+.input-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.input-row--triple {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.input-row .input-group {
+  margin-bottom: 0;
+}
+
+label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  font-family: "Vazirmatn", sans-serif;
+  font-size: 0.95rem;
+  text-align: center;
+  background: #f8fafc;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  height: 46px;
+}
+
+input:focus {
+  outline: none;
+  border-color: #0284c7;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+}
+
+.calc-section--weight input:focus {
+  border-color: #059669;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15);
+}
+
+input::placeholder {
+  color: #94a3b8;
+  font-size: 0.82rem;
+}
+
+/* Buttons */
+.button-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 18px 0 16px;
+}
+
+.btn {
+  padding: 12px 16px;
+  border: none;
+  border-radius: 10px;
+  font-family: "Vazirmatn", sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn--primary {
+  background: linear-gradient(135deg, #0284c7, #0369a1);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+}
+
+.calc-section--weight .btn--primary {
+  background: linear-gradient(135deg, #059669, #047857);
+  box-shadow: 0 4px 14px rgba(5, 150, 105, 0.35);
+}
+
+.btn--primary:hover {
+  filter: brightness(1.06);
+}
+
+.btn--danger {
+  background: #fff;
+  color: #dc2626;
+  border: 1.5px solid #fecaca;
+}
+
+.btn--danger:hover {
+  background: #fef2f2;
+}
+
+/* Results */
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  background: #f8fafc;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+}
+
+.results--compact {
+  margin-top: 0;
+}
+
+.result-item {
+  font-size: 0.9rem;
+  color: #475569;
+  padding: 6px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.result-item:last-child {
+  border-bottom: none;
+}
+
+.result-item--highlight {
+  font-weight: 700;
+  color: #0f172a;
+  font-size: 0.95rem;
+}
+
+.calc-section--volume .result-item--highlight {
+  color: #0369a1;
+}
+
+.calc-section--weight .result-item--highlight {
+  color: #047857;
+}
+
+/* Sub-block (container price) */
+.sub-block {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 2px dashed #e2e8f0;
+}
+
+.sub-block__title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #334155;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+/* Footer */
+.app-footer {
+  text-align: center;
+  margin-top: 28px;
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* Responsive */
+@media (max-width: 560px) {
+  body {
+    padding: 16px 12px 32px;
+  }
+
+  .calc-section {
+    padding: 18px 16px;
+    border-radius: 16px;
+  }
+
+  .input-row--triple {
+    grid-template-columns: 1fr;
+  }
+
+  .input-row {
+    grid-template-columns: 1fr;
+  }
+
+  .calc-section__head {
+    gap: 10px;
+  }
+
+  .calc-section__icon {
+    width: 44px;
+    height: 44px;
+    font-size: 1.5rem;
+  }
+
+  input {
+    font-size: 16px;
+    height: 48px;
+  }
+
+  .btn {
+    padding: 13px 12px;
+    font-size: 0.88rem;
+  }
+}
+
+@media (min-width: 561px) and (max-width: 768px) {
+  .input-row--triple {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
