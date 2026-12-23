@@ -11,9 +11,7 @@ my-CBM-app/
 │   ├── fonts/
 │   │   └── Vazirmatn-Medium.ttf
 │   └── js/
-│       ├── script.js       # محاسبه حجم (CBM)
-│       ├── weight.js       # محاسبه وزن
-│       └── container-price.js  # قیمت بر اساس کانتینر
+│       └── app.js          # همه محاسبات و رابط کاربری
 ├── weight.html             # ریدایرکت (لینک قدیمی)
 ├── container-price.html    # ریدایرکت (لینک قدیمی)
 ├── pages/
